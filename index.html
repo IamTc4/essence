@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Essence | Haute Parfumerie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --royal-navy: #001233;
+            --silver: #C0C0C0;
+            --pearl: #f3f4f6;
+            --text-light: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--royal-navy);
+            color: var(--text-light);
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(0, 18, 51, 0.95);
+            border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            cursor: pointer;
+            color: var(--pearl) !important;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 95vh;
+            background: linear-gradient(rgba(0, 18, 51, 0.75), rgba(0, 18, 51, 0.75)),
+                url('hero.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .btn-pearl {
+            background: var(--pearl);
+            color: var(--royal-navy);
+            font-weight: 600;
+            padding: 18px 45px;
+            text-decoration: none;
+            border: none;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 2px;
+        }
+
+        .btn-pearl:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Perfume Cards */
+        .perfume-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(243, 244, 246, 0.1);
+            padding: 30px;
+            text-align: center;
+            border-radius: 0;
+            transition: 0.5s;
+            backdrop-filter: blur(5px);
+        }
+
+        .perfume-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--pearl);
+        }
+
+        .perfume-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 0;
+            margin-bottom: 25px;
+        }
+
+        .price-text {
+            color: var(--pearl);
+            font-weight: 400;
+            font-size: 1.4rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Order Form */
+        .order-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 50px;
+            border-radius: 0;
+            border: 1px solid rgba(243, 244, 246, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(243, 244, 246, 0.2);
+            color: white;
+            border-radius: 0;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--pearl);
+            color: white;
+            box-shadow: none;
+        }
+
+        /* SPA logic: hide sections by default */
+        section {
+            display: none;
+            padding-top: 20px;
+        }
+
+        section.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" onclick="showPage('home')" style="letter-spacing: 4px;">AURA
+                ESSENCE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" onclick="showPage('home')">Home</a>
+                    <a class="nav-link" onclick="showPage('collection')">Collection</a>
+                    <a class="nav-link" onclick="showPage('cart')">Cart</a>
+                    <a class="nav-link" onclick="showPage('shipping')">Information</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="active">
+        <header class="hero">
+            <div>
+                <h1 class="display-1 fw-bold mb-3" style="letter-spacing: 8px;">THE ART OF SCENT</h1>
+                <p class="lead mb-5" style="font-weight: 300; letter-spacing: 3px;">Ethereal. Bold. Timeless.</p>
+                <button onclick="showPage('collection')" class="btn-pearl">EXPLORE FRAGRANCES</button>
+            </div>
+        </header>
+    </section>
+
+    <section id="collection">
+        <div class="container my-5">
+            <h2 class="text-center mb-5" style="letter-spacing: 6px; font-weight: 300;">THE FRAGRANCE COLLECTION</h2>
+            <div class="row g-4" id="grid"></div>
+        </div>
+    </section>
+
+    <section id="cart">
+        <div class="container my-5">
+            <h2 class="border-bottom pb-3">YOUR CART</h2>
+            <table class="table table-dark mt-4">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-table-body">
+                    <tr>
+                        <td id="cart-name">Empty</td>
+                        <td id="cart-price">₹0</td>
+                        <td><button class="btn btn-outline-danger btn-sm" onclick="clearCart()">Clear Cart</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="d-flex justify-content-between mt-5">
+                <button onclick="showPage('collection')" class="btn btn-outline-secondary">← BACK TO COLLECTION</button>
+                <button onclick="showPage('shipping')" class="btn btn-primary px-5">NEXT: SHIPPING INFO →</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="shipping">
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-md-7">
+                    <div class="order-card">
+                        <h2 class="text-center mb-4"
+                            style="color: var(--pearl); font-weight: 300; letter-spacing: 3px;">SHIPPING DETAILS</h2>
+                        <form id="finalOrderForm"
+                            onsubmit="event.preventDefault(); alert('Order Placed Successfully!');">
+                            <div class="mb-4">
+                                <label class="form-label text-uppercase small fw-bold" style="letter-spacing: 1px;">Full
+                                    Name</label>
+                                <input type="text" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-uppercase small fw-bold"
+                                    style="letter-spacing: 1px;">Shipping Address</label>
+                                <textarea class="form-control" rows="4"
+                                    placeholder="Enter your complete delivery address" required></textarea>
+                            </div>
+                            <div class="mb-4 small text-light" style="opacity: 0.7;">
+                                <strong>Privacy Note:</strong> Your personal information is encrypted and used strictly
+                                for luxury logistics fulfillment.
+                            </div>
+                            <button type="submit" class="btn btn-pearl w-100">CONFIRM ORDER</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data
+        const perfumes = [
+            { name: "Emerald Mystique", price: "12500", type: "Eau de Parfum | Woody & Spicy", img: "perfume1.png" },
+            { name: "Velvet Night", price: "18000", type: "Extrait de Parfum | Floral & Musk", img: "perfume2.png" },
+            { name: "Silver Linings", price: "9500", type: "Eau de Toilette | Fresh & Citrus", img: "perfume3.png" }
+        ];
+
+        // SPA Navigation Logic
+        function showPage(pageId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (pageId === 'cart') updateCartUI();
+        }
+
+        // Render Collection
+        const grid = document.getElementById('grid');
+        perfumes.forEach(perfume => {
+            grid.innerHTML += `
+                <div class="col-md-4">
+                    <div class="perfume-card">
+                        <img src="${perfume.img}" class="perfume-img" alt="${perfume.name}" onerror="this.src='https://placehold.co/400x600/002366/e5e7eb?text=Luxury+Perfume';">
+                        <h4 class="mt-2" style="font-weight: 400;">${perfume.name}</h4>
+                        <p class="text-secondary small" style="letter-spacing: 1px;">${perfume.type}</p>
+                        <p class="price-text">₹${perfume.price}</p>
+                        <button class="btn btn-outline-light rounded-0 w-100 mt-2" onclick="addToCart('${perfume.name}', '${perfume.price}')">
+                            ADD TO CART
+                        </button>
+                    </div>
+                </div>`;
+        });
+
+        // Cart Logic
+        function addToCart(name, price) {
+            localStorage.setItem('itemName', name);
+            localStorage.setItem('itemPrice', price);
+            showPage('cart');
+        }
+
+        function updateCartUI() {
+            const n = localStorage.getItem('itemName');
+            const p = localStorage.getItem('itemPrice');
+            if (n) {
+                document.getElementById('cart-name').innerText = n;
+                document.getElementById('cart-price').innerText = "₹" + p;
+            } else {
+                document.getElementById('cart-name').innerText = "Empty";
+                document.getElementById('cart-price').innerText = "₹0";
+            }
+        }
+
+        function clearCart() {
+            localStorage.clear();
+            updateCartUI();
+        }
+    </script>
+</body>
+
+</html>
